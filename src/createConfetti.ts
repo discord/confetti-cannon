@@ -237,7 +237,7 @@ function getValueVector2Annotated(config: ConfigVector2Annotated) {
         ),
         new LinearUpdatableValue(
           getRandomValue(minValue.y, maxValue.y),
-          getRandomValue(minAddValue.x, maxAddValue.x)
+          getRandomValue(minAddValue.y, maxAddValue.y)
         ),
         config.uniformVectorValues
       );
@@ -261,7 +261,7 @@ function getValueVector2Annotated(config: ConfigVector2Annotated) {
           value.y,
           start.y,
           final.y,
-          duration.x,
+          duration.y,
           direction.y,
           config.easingFunction
         ),
@@ -373,7 +373,7 @@ function getValueVector3Annotated(config: ConfigVector3Annotated) {
           value.y,
           start.y,
           final.y,
-          duration.z,
+          duration.y,
           direction.y,
           config.easingFunction
         ),
