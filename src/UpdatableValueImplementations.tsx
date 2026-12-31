@@ -51,9 +51,9 @@ export class OscillatingUpdatableValue extends UpdatableValue {
     this.max = max;
     this.duration = duration;
     const timePassedCalculated =
-      (this.value / (this.max - this.min)) * this.duration;
+      ((this.value - this.min) / (this.max - this.min)) * this.duration;
     const timePassed = isNaN(timePassedCalculated) ? 0 : timePassedCalculated;
-    this.timePassed = timePassed < 0 ? this.duration - timePassed : timePassed;
+    this.timePassed = Math.min(Math.max(timePassed, 0), this.duration);
     this.directionMultiplier = directionMultiplier;
     this.easingFunction = easingFunction;
   }
