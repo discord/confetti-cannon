@@ -157,6 +157,10 @@ export default class Confetti {
   }
 
   shouldDestroy(canvas: HTMLCanvasElement, environment: Environment) {
+    // The size of the canvas is in device pixels, but positions are in CSS pixels
+    const canvasWidth = canvas.width / global.devicePixelRatio;
+    const canvasHeight = canvas.height / global.devicePixelRatio;
+
     return (
       // opacity
       this.opacity.value < 0 ||
@@ -167,11 +171,11 @@ export default class Confetti {
       // bottom
       (environment.gravity <= 0 &&
         this.velocity.y > 0 &&
-        this.position.y - this.height > canvas.height) ||
+        this.position.y - this.height > canvasHeight) ||
       // left
       (environment.wind >= 0 &&
         this.velocity.x > 0 &&
-        this.position.x - this.width > canvas.width) ||
+        this.position.x - this.width > canvasWidth) ||
       // right
       (environment.wind <= 0 &&
         this.velocity.x < 0 &&
