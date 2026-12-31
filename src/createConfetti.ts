@@ -131,14 +131,15 @@ type ConfigVector3Annotated = ConfigVector3Input & {
 };
 
 function getRandomValue(min: number, max: number) {
-  if (min === max) {
-    return min;
-  }
-  return Math.random() * (max - min + 1) + min;
+  return Math.random() * (max - min) + min;
+}
+
+function getRandomIndex(length: number) {
+  return Math.floor(Math.random() * length);
 }
 
 function getRandomFromList<T>(list: T[]): [T, number] {
-  const index = Math.floor(getRandomValue(0, list.length - 1));
+  const index = getRandomIndex(list.length);
   const value = list[index];
   return [value, index];
 }
@@ -482,9 +483,7 @@ function getColorIndex(
     requestedColor != null
       ? spriteCanvasData.colors.findIndex((color) => color === requestedColor)
       : -1;
-  return index !== -1
-    ? index
-    : Math.floor(getRandomValue(0, spriteCanvasData.colors.length - 1));
+  return index !== -1 ? index : getRandomIndex(spriteCanvasData.colors.length);
 }
 
 export function getUpdatableValueNumber(config: ConfigNumber) {
